@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="regexp.js"></script>
+    <title>letter</title>
+</head>
+<body>
+    <script>
+        let input=prompt("Enter a mesaage");
+        let char=prompt("Enter the character you want to count");
+        let caseSens=prompt("Do you want to consider case sensitivity(yes or no)");
+        if(char.length!==1){
+            alert("please enter a single character only");
+        }
+        else{
+            let count=0;
+            for(let i=0;i<input.length;i++){
+                let currChar=input[i];
+                if(caseSens==="no"){
+                    if(currChar.toLowerCase()===char.toLowerCase()){
+                    count++;}
+                }
+                else{
+                    if(currChar===char){
+                        count++;
+                    }
+                }
+            }
+            alert('The character "' + char + '" appears '+ count+ ' time in your string');
+        }
+    </script>
+    
+</body>
+</html>

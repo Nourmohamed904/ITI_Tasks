@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>address</title>
+</head>
+<body>
+    <script>
+        function showAddr(addrObj){
+            let date=new Date();
+
+            let day=String(date.getDate()).padStart(2,'0');
+            let month=String(date.getMonth()+1).padStart(2,'0');
+            let year=date.getFullYear();
+            let format=`${day}/${month}/${year}`;
+            
+            return `${addrObj.buildingnum} ${addrObj.street} ${addrObj.city} city registered in ${format}`;
+        }
+        
+        let street=prompt("enter your steet:");
+        let  buildingnum=prompt("enter building number: ");
+        let city=prompt("enter your city");
+
+        let address={
+            street:street,
+            buildingnum:buildingnum,
+            city:city
+        };
+        
+        let result=showAddr(address);
+            alert(result);
+            console.log(result);
+        
+    
+
+        
+    </script> 
+    
+    
+</body>
+</html>

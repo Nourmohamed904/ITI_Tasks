@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shapes</title>
+</head>
+<body>
+<canvas id="myCanvas" width="600" height="400" style="border:1px solid black;"></canvas>
+<script>
+    class Polygon {
+    constructor(name,color) {
+    this.name = name;
+    this.color = color || 'black';
+    }
+
+    area() {
+    return 0;
+    }
+    toString() {
+    return `${this.name}`;
+    }
+    draw(ctx, x, y) {
+    }
+    }
+
+    class Rectangle extends Polygon {
+        constructor(width, height,color='pink') {
+        super('Rectangle',color);
+        this.width = width;
+        this.height = height;
+    }
+    area() {
+    return this.width * this.height;
+    }
+    toString() {
+        return `${this.name}: width=${this.width}, height=${this.height}, area=${this.area()}`;
+    }
+    draw(ctx, x, y) {
+        ctx.beginPath();
+        ctx.fillStyle=this.color;
+        ctx.rect(x, y, this.width, this.height);
+        ctx.fill();
+        ctx.stroke();
+    }
+    }
+    class Square extends Rectangle {
+        constructor(side,color='red') {
+        super(side, side,color);
+        this.name = 'Square';
+    }
+    }
+    class Circle extends Polygon {
+    constructor(radius,color="orange") {
+    super('Circle',color);
+    this.radius = radius;
+    }
+
+    area() {
+    return Math.PI * this.radius ** 2;
+    }
+
+    toString() {
+    return `${this.name}: radius=${this.radius}, area=${this.area().toFixed(2)}`;
+    }
+
+    draw(ctx, x, y) {
+        ctx.beginPath();
+        ctx.fillStyle=this.color
+        ctx.arc(x, y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+    }
+    }
+    class Triangle extends Polygon {
+        constructor(base, height,color='yellow') {
+        super('Triangle',color);
+        this.base = base;
+        this.height = height;
+    }
+    area() {
+        return 0.5 * this.base * this.height;
+    }
+    toString() {
+    return `${this.name}: base=${this.base}, height=${this.height}, area=${this.area()}`;
+    }
+    draw(ctx, x, y) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + this.base, y);
+        ctx.lineTo(x + this.base / 2, y - this.height);
+        ctx.closePath();
+        ctx.fillStyle=this.color;
+        ctx.fill();
+        ctx.stroke();
+    }
+    }
+
+    const shapes = [
+    new Rectangle(100, 60,'pink'),
+    new Square(50,'red'),
+    new Circle(30,'orange'),
+    new Triangle(80, 60,'yellow')
+    ];
+
+    shapes.forEach(shape => {
+    console.log(shape.toString());
+    });
+
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let positions = [
+    { x: 50, y: 100 },
+    { x: 200, y: 100 },
+    { x: 350, y: 120 },
+    { x: 450, y: 150 }
+    ];
+
+    shapes.forEach((shape, i) => {
+    shape.draw(ctx, positions[i].x, positions[i].y);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+.invalidName,
+.invalidEmail{
+    display: none;
+}
+form #usrnm:focus,
+form #usremail:focus {
+    outline: none;
+    border: 2px solid rgb(255, 0, 25);
+}
+form #usrnm:invalid ~ .invalidName{
+    display: block;
+}
+form #usremail:invalid ~ .invalidEmail{
+    display: block;
+}
+    </style>
+</head>
+<body>
+    <form>
+        <h1>Change Email Address</h1>
+        <input type="text" placeholder="Username" id="usrnm" required><br>
+        <p class="invalidName">The required user name may only be a series of alphabetical characters</p><br>
+        <input type="email" placeholder="Email" id="usremail" required><br>
+        <p class="invalidEmail">The required email address may not include any special characters other than '@' sign</p><br>
+        <input type="submit" value="Change">
+    </form>
+    
+</body>
+</html>

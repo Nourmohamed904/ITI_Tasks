@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math</title>
+</head>
+<body>
+    <script>
+        let radius=parseFloat(prompt("Enter the radius of the circle"));
+        if(!isNaN(radius) && radius>0){
+            let area= Math.PI*radius*radius;
+            alert("the area of circle is: "+ area.toFixed(2));
+        }else{
+            alert("invalid raddius value");
+        }
+
+        let number=parseFloat(prompt("enter a number to calculate its sqrt"));
+        if(!isNaN(number) && number>0){
+            let sqrt=Math.sqrt(number);
+            alert("the sqrt is: "+sqrt.toFixed(2));
+        }else{
+            alert("invalid number");
+        }
+
+        let angleDegrees=parseFloat(prompt("enter an angle to calculate its cosine"));
+        if(!isNaN(angleDegrees)){
+            let angleRadians=angleDegrees*(Math.PI/180);
+            let cosine=Math.cos(angleRadians);
+            console.log("the cosine of "+ angleDegrees+"is "+cosine.toFixed(4));
+        }else{
+            alert("invalid angle");
+        }
+
+    </script>
+    
+</body>
+</html>

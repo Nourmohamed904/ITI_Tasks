@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>user</title>
+</head>
+<body>
+    <script>
+        function isValidName(name){
+            return /^[A-Za-z\s]+$/.test(name);
+        }
+
+        function isValidPhone(phone){
+            return /^\d{8}$/.test(phone);
+        }
+
+        function isValidMobile(mobile){
+            return /^(010|011|012)\d{8}$/.test(mobile);
+        }
+
+        function isValidEmail(email){
+            return /^[a-z]i+@[0-9]+\.[a-z]i{2,}$/;
+
+        }
+
+        let name=prompt("enter you name please");
+        while(!name || !isValidName(name.trim())){
+            name=prompt("Invalid name");
+        }
+
+        let phone = prompt("Enter your phone number:");
+        while (!phone || !isValidPhone(phone.trim())) {
+            phone = prompt("Invalid phone:");
+        }
+
+        let mobile = prompt("Enter your mobile number:");
+        while (!mobile || !isValidMobile(mobile.trim())) {
+        mobile = prompt("Invalid mobile number:");
+        }
+
+        let email = prompt("Enter your email:");
+        while (!email || !isValidEmail(email.trim())) {
+        email = prompt("Invalid email format:");
+        }
+
+        let color=prompt("choose a display color: red,green or blue").toLowerCase();
+        while(color!=="red" && color!=="green" && color!=="blue"){
+            color=prompt("please choose only red,gree,blue:").toLowerCase();
+        }
+
+        let today=new Date().toDateString();
+
+        document.write(`<div style="color:${color}; font-family:sans-serif">`);
+        document.write(`<h2>Welcome, ${name}!</h2>`);
+        document.write(`<p>Today's Date: ${today}</p>`);
+        document.write(`<p><strong>Phone:</strong> ${phone}</p>`);
+        document.write(`<p><strong>Mobile:</strong> ${mobile}</p>`);
+        document.write(`<p><strong>Email:</strong> ${email}</p>`);
+        document.write(`</div>`);
+    </script>
+    
+</body>
+</html>

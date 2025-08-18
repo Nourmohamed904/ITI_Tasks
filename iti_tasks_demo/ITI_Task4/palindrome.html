@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>palindrome</title>
+</head>
+<body>
+    <script>
+        let message=prompt("Enter a string");
+        if(message===null || message.trim()===""){
+            alert("No input");
+        }
+        else{
+            let sense= confirm("Do you want to consider case sensitivity");
+            let origin=message.trim();
+            let check=sense? origin:origin.toLowerCase();
+            let reversed="";
+            for(let i=check.length-1;i>=0;i--){
+                reversed+=check[i];
+            }
+            if(check===reversed){
+                alert(' '+ message + '"is a palindrome"');
+            }else{
+                alert(' '+ message +'"is not a palindrome"');
+            }
+        }
+
+    </script>
+    
+</body>
+</html>

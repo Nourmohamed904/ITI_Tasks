@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    let sum=0;
+    let input;
+    while(true){
+        input=prompt("Enter a number (0 to stop):");
+        if(isNaN(input)){
+            alert("please enter a numeric value");
+            continue;
+        }
+        let number=parseFloat(input);
+        if(number===0 || sum+number>100) break;
+        sum+=number;
+    }
+    console.log("total sum:",sum);
+    
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function checkDivisible(x,y,z){
+        if(x%y===0 && x%z===0){
+            alert(x + " is divisible by both " + y + " and " + z );
+        }
+        else if(x%y===0){
+            alert(x + " is divisible by " + y + " only " );
+        }
+        else if(x%z===0){
+            alert(x + " is divisible by " + z + " only " );
+        }
+        else{
+            alert(x + " is not divisible by both " + y + " or " + z)
+        }
+    }
+    let x =parseInt(prompt("Enter x:"));
+    let y =parseInt(prompt("Enter y:"));
+    let z =parseInt(prompt("Enter z:"));
+    checkDivisible(x,y,z);
+    </script>
+    
+</body>
+</html>

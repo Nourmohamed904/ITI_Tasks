@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child</title>
+</head>
+<body>
+<h1>  This is the flying window</h1>
+<script>
+    let x=5;
+    let y=5;
+    let dx=5;
+    let dy=5;
+    let interval=null;
+    
+
+    function startFly() {
+
+    interval = setInterval(function() {
+
+            if (x <= 0 || x >= screen.availWidth - 200) dx *= -1;
+            if (y <= 0 || y >= screen.availHeight - 150) dy *= -1;
+
+            x += dx;
+            y += dy;
+        window.moveTo(x,y); 
+        window.resizeTo(200,150);
+        
+        }, 30);
+    }
+    function stopMovement(){
+        clearInterval(interval);
+    }
+
+    window.onload=startFly;
+    window.stopMovement=stopMovement;
+
+</script>
+    
+</body>
+</html>

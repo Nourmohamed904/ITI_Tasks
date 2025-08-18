@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animation</title>
+</head>
+<body>
+<canvas id="myCanvas" width="500" height="500" style="border:1px solid #000;"></canvas>
+
+<script>
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+ctx.strokeStyle = "brown";
+ctx.lineWidth = 5;
+
+let x = 0, y = 0;
+let endX = 500, endY = 500;
+let step = 5;
+function drawStep() {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    if (x >= endX && y >= endY) {
+    alert("animation end");
+    } else {
+    x += step;
+    y += step;
+    setTimeout(drawStep, 30);
+    }
+}
+drawStep();
+</script>
+</body>
+</html>

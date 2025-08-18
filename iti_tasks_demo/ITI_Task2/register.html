@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="user.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+</head>
+<body>
+    <form action="login.html">
+    <h1 class="head"><b>Registration Form</b></h1>
+    <table>
+        <tr>
+            <td><label for="c1">UserName</label></td>
+            <td><input type="text" placeholder="Enter your name" tabindex="1" id="c1" accesskey="u"></td>
+        </tr>
+        <tr>
+            <td><label for="c2">LastName</label></td>
+            <td><input type="text" placeholder="Enter your last name" tabindex="2" id="c2" accesskey="l"></td>
+        </tr>
+        <tr>
+            <td><label for="c3">Email</label></td>
+            <td><input type="text" placeholder="Enter your Email" tabindex="3" id="c3" accesskey="e"></td>
+        </tr>
+        <tr>
+            <td><label for="c4">Password</label></td>
+            <td><input type="password" placeholder="Enter your password" tabindex="4" id="4" acesskey="p"></td>
+        </tr>
+        <tr>
+            <td rowspan="2"><label>Gender</label></td>
+            <td><label>Female</label><input type="radio" value="Female" name="Gender"></td>
+        </tr>
+        <tr>
+            <td><label>Male</label><input type="radio" value="Male" name="Gender"></td>
+        </tr>
+        <tr>
+            <td>Country</td>
+            <td>
+                <select>
+                    <option value="">--Please choose an option--</option>
+                    <optgroup label="Africa">
+                        <option>Egypt</option>
+                        <option>Sudan</option>
+                        <option>Libya</option>
+                        <option>Moroco</option>
+                        <option>Tunisia</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                        <option>Italy</option>
+                        <option>Spain</option>
+                        <option>Sweden</option>
+                    </optgroup>
+                    <optgroup label="Asia">
+                        <option>Palestine</option>
+                        <option>South korea</option>
+                        <option>India</option>
+                    </optgroup>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label for="Birthday"></label>Birthday</td>
+            <td>
+                <input type="date" value="">
+            </td>
+        </tr>
+        <tr>
+            <td class="centre" colspan="2"><u>Interests</u></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div>
+                <div>
+                <label for="spor">Sports</label>
+                <input type="checkbox" id="spor" name="spor">
+                <label for="mzc">Music</label>
+                <input type="checkbox" id="mzc" name="mzc">
+                <label for="fash">Fashion</label>  
+                <input type="checkbox" id="fash" name="fash">
+                </div>
+        
+                <div>
+                <label for="read">Reading</label>
+                <input type="checkbox" id="read" name="read">
+                <label for="shop">Shopping</label>
+                <input type="checkbox" id="shop" name="shop">
+                <label for="mov">Movies</label>
+                <input type="checkbox" id="mov" name="mov">
+                </div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td class="centre" colspan="2"><u>Bio</u></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <textarea rows="4" cols="40"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear">
+            </td>
+
+        </tr>
+
+    </table>
+    </form>
+</body>
+</html> 

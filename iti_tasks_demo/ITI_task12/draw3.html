@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Draw3</title>
+</head>
+<body>
+<canvas id="myCanvas" width="500" height="400" style="border:1px solid black;"></canvas>
+
+<script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const skyGradient = ctx.createLinearGradient(0, 0, 0, 200);
+    skyGradient.addColorStop(0, "#00c6ff");
+    skyGradient.addColorStop(1, "white");
+
+    ctx.fillStyle = skyGradient;
+    ctx.fillRect(50, 30, 400, 200);
+
+
+    const groundGradient = ctx.createLinearGradient(0, 200, 0, 400);
+    groundGradient.addColorStop(0, "#7ed957");
+    groundGradient.addColorStop(1, "white");
+
+    ctx.fillStyle = groundGradient;
+    ctx.fillRect(50, 200, 400, 170);
+
+    const postX1 = 200, postY = 120;
+    const postX2 = 300, postHeight = 100;
+
+
+    ctx.beginPath();
+    ctx.moveTo(postX1, postY);
+    ctx.lineTo(postX2, postY);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+
+    const leftPostGradient = ctx.createLinearGradient(0, postY, 0, postY + postHeight);
+    leftPostGradient.addColorStop(0, "black");
+    leftPostGradient.addColorStop(1, "transparent");
+
+    ctx.beginPath();
+    ctx.moveTo(postX1, postY);
+    ctx.lineTo(postX1, postY + postHeight);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = leftPostGradient;
+    ctx.stroke();
+
+    const rightPostGradient = ctx.createLinearGradient(0, postY, 0, postY + postHeight);
+    rightPostGradient.addColorStop(0, "black");
+    rightPostGradient.addColorStop(1, "transparent");
+
+    ctx.beginPath();
+    ctx.moveTo(postX2, postY);
+    ctx.lineTo(postX2, postY + postHeight);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = rightPostGradient;
+    ctx.stroke();
+</script>
+</body>
+</html>

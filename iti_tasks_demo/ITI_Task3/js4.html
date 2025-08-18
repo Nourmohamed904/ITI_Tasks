@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function findMultiples(start,end){
+        let mul3="";
+        let mul5="";
+        let sum=0;
+        for(let i=start;i<=end;i++){
+            if(i%3===0){
+                mul3+=i + " ";
+                sum+=i;
+            }
+            if (i%5 === 0 && i%3 !== 0) {
+            mul5 += i + " ";
+            sum += i;
+            }
+        }
+
+        alert("Numbers multiple of 3: " + mul3 +
+        "\nNumbers multiple of 5: " + mul5 +
+        "\nTotal sum is: " + sum);
+    }
+        let start = parseInt(prompt("Enter start of range:"));
+        let end = parseInt(prompt("Enter end of range:"));
+        findMultiples(start,end);
+    </script>
+    
+</body>
+</html>

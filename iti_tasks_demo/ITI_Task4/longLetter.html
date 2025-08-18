@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>longest</title>
+</head>
+<body>
+    <script>
+        function findlargest(str){
+            let words=str.trim().split(" ");
+            let longest="";
+            for(let i=0;i<words.length;i++){
+                if(words[i].length>longest.length){
+                    longest=words[i];
+                }
+            }
+            return longest;
+        }
+        let input=prompt("Enter a message");
+        if(input===null || input.trim()===""){
+            alert("No input");
+        }else{
+            let result=findlargest(input);
+            alert("the longest word is: "+result);
+        }
+    </script>
+    
+</body>
+</html>

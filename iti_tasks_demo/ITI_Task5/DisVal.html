@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display</title>
+</head>
+<body>
+    <script>
+        function DispVal(obj,key){
+            if(key==="age"){
+                return obj[key] +"years old";
+            }else{
+                return obj[key];
+            }
+        }
+        let obj={
+            nm:"Ali",
+            age:10
+        };
+        
+        let res1=DispVal(obj,"age");
+        let res2=DispVal(obj,"nm");
+        alert(res1);
+        alert(res2);
+
+    </script>
+    
+</body>
+</html>
